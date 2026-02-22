@@ -108,16 +108,16 @@
 
         .page-subtitle {
             color: rgba(255,255,255,0.6);
-            margin-bottom: 60px;
+            margin-bottom: 30px;
             font-size: 1rem;
         }
 
-        /* 3D Cube Container */
+        /* 4D Cube Container */
         .cube-container {
-            width: 300px;
-            height: 300px;
-            margin: 0 auto 60px;
-            perspective: 1000px;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto 40px;
+            perspective: 1200px;
         }
 
         .cube {
@@ -125,7 +125,7 @@
             height: 100%;
             position: relative;
             transform-style: preserve-3d;
-            animation: rotateCube 20s infinite linear;
+            animation: rotate4D 15s infinite linear;
             cursor: pointer;
         }
 
@@ -133,17 +133,30 @@
             animation-play-state: paused;
         }
 
-        @keyframes rotateCube {
-            0% { transform: rotateX(-15deg) rotateY(0deg); }
-            100% { transform: rotateX(-15deg) rotateY(360deg); }
+        @keyframes rotate4D {
+            0% { 
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); 
+            }
+            25% { 
+                transform: rotateX(90deg) rotateY(90deg) rotateZ(45deg); 
+            }
+            50% { 
+                transform: rotateX(180deg) rotateY(180deg) rotateZ(90deg); 
+            }
+            75% { 
+                transform: rotateX(270deg) rotateY(270deg) rotateZ(135deg); 
+            }
+            100% { 
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); 
+            }
         }
 
         .cube-face {
             position: absolute;
-            width: 300px;
-            height: 300px;
+            width: 350px;
+            height: 350px;
             background: rgba(183,110,121,0.2);
-            border: 2px solid var(--rose-gold);
+            border: 3px solid var(--rose-gold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -151,6 +164,13 @@
             backface-visibility: visible;
             overflow: hidden;
             border-radius: 20px;
+            box-shadow: 0 0 30px rgba(183,110,121,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cube-face:hover {
+            box-shadow: 0 0 50px rgba(255,105,180,0.6);
+            border-color: var(--deep-rose);
         }
 
         .cube-face img {
@@ -159,16 +179,37 @@
             object-fit: cover;
         }
 
-        .cube-face.front { transform: translateZ(150px); }
-        .cube-face.back { transform: rotateY(180deg) translateZ(150px); }
-        .cube-face.right { transform: rotateY(90deg) translateZ(150px); }
-        .cube-face.left { transform: rotateY(-90deg) translateZ(150px); }
+        .cube-face.front { transform: translateZ(175px); }
+        .cube-face.back { transform: rotateY(180deg) translateZ(175px); }
+        .cube-face.right { transform: rotateY(90deg) translateZ(175px); }
+        .cube-face.left { transform: rotateY(-90deg) translateZ(175px); }
+        .cube-face.top { transform: rotateX(90deg) translateZ(175px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(175px); }
+
+        /* Face Labels */
+        .face-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cube-face:hover .face-label {
+            opacity: 1;
+        }
 
         /* Floor Reflection */
         .floor {
             width: 400px;
             height: 100px;
-            margin: 0 auto;
+            margin: 0 auto 30px;
             background: radial-gradient(ellipse, rgba(183,110,121,0.3) 0%, transparent 70%);
             filter: blur(20px);
             animation: pulseFloor 3s ease-in-out infinite;
@@ -185,7 +226,7 @@
             align-items: center;
             justify-content: center;
             gap: 30px;
-            margin-top: 40px;
+            margin-top: 30px;
         }
 
         .play-btn {
@@ -260,8 +301,9 @@
 
         /* Song Info */
         .song-info {
-            margin-top: 30px;
+            margin-top: 25px;
             color: white;
+            min-height: 60px;
         }
 
         .song-title {
@@ -278,9 +320,29 @@
 
         /* Instructions */
         .instructions {
-            margin-top: 40px;
+            margin-top: 30px;
             color: rgba(255,255,255,0.4);
             font-size: 0.9rem;
+        }
+
+        /* Click indicator */
+        .click-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cube-face:hover .click-indicator {
+            opacity: 1;
         }
 
         /* Responsive */
@@ -292,19 +354,21 @@
             }
             
             .cube-container {
-                width: 200px;
-                height: 200px;
+                width: 250px;
+                height: 250px;
             }
             
             .cube-face {
-                width: 200px;
-                height: 200px;
+                width: 250px;
+                height: 250px;
             }
             
-            .cube-face.front { transform: translateZ(100px); }
-            .cube-face.back { transform: rotateY(180deg) translateZ(100px); }
-            .cube-face.right { transform: rotateY(90deg) translateZ(100px); }
-            .cube-face.left { transform: rotateY(-90deg) translateZ(100px); }
+            .cube-face.front { transform: translateZ(125px); }
+            .cube-face.back { transform: rotateY(180deg) translateZ(125px); }
+            .cube-face.right { transform: rotateY(90deg) translateZ(125px); }
+            .cube-face.left { transform: rotateY(-90deg) translateZ(125px); }
+            .cube-face.top { transform: rotateX(90deg) translateZ(125px); }
+            .cube-face.bottom { transform: rotateX(-90deg) translateZ(125px); }
         }
     </style>
 </head>
@@ -326,23 +390,41 @@
 
     <!-- Main Container -->
     <div class="container">
-        <h1 class="page-title">Our Special Song 🎵</h1>
-        <p class="page-subtitle">Every beat reminds me of you</p>
+        <h1 class="page-title">Our Special Songs 🎵</h1>
+        <p class="page-subtitle">Click on any face to play a different song</p>
 
-        <!-- 3D Cube -->
+        <!-- 4D Cube with 6 Faces -->
         <div class="cube-container">
-            <div class="cube" id="cube" onclick="toggleMusic()">
-                <div class="cube-face front">
-                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=300&h=300&fit=crop" alt="Memory 1">
+            <div class="cube" id="cube">
+                <div class="cube-face front" onclick="playSong(0)">
+                    <img src="9 (15).jpg" alt="Song 1">
+                    <div class="face-label">Song 1</div>
+                    <div class="click-indicator">Click to Play ▶</div>
                 </div>
-                <div class="cube-face back">
-                    <img src="https://images.unsplash.com/photo-1529333241880-0fc7855bb921?w=300&h=300&fit=crop" alt="Memory 2">
+                <div class="cube-face back" onclick="playSong(1)">
+                    <img src="9 (16).jpg" alt="Song 2">
+                    <div class="face-label">Song 2</div>
+                    <div class="click-indicator">Click to Play ▶</div>
                 </div>
-                <div class="cube-face right">
-                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=300&h=300&fit=crop" alt="Memory 3">
+                <div class="cube-face right" onclick="playSong(2)">
+                    <img src="9 (17).jpg" alt="Song 3">
+                    <div class="face-label">Song 3</div>
+                    <div class="click-indicator">Click to Play ▶</div>
                 </div>
-                <div class="cube-face left">
-                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=300&h=300&fit=crop" alt="Memory 4">
+                <div class="cube-face left" onclick="playSong(3)">
+                    <img src="9 (18).jpg" alt="Song 4">
+                    <div class="face-label">Song 4</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face top" onclick="playSong(4)">
+                    <img src="9 (19).jpg" alt="Song 5">
+                    <div class="face-label">Song 5</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face bottom" onclick="playSong(5)">
+                    <img src="9 (20).jpg" alt="Song 6">
+                    <div class="face-label">Song 6</div>
+                    <div class="click-indicator">Click to Play ▶</div>
                 </div>
             </div>
         </div>
@@ -362,7 +444,7 @@
                 <div class="wave-bar"></div>
             </div>
 
-            <button class="play-btn" id="playBtn" onclick="toggleMusic()">
+            <button class="play-btn" id="playBtn" onclick="togglePlay()">
                 <i class="fas fa-play" id="playIcon"></i>
             </button>
 
@@ -379,18 +461,15 @@
 
         <!-- Song Info -->
         <div class="song-info">
-            <p class="song-title">Perfect</p>
-            <p class="song-artist">Ed Sheeran</p>
+            <p class="song-title" id="songTitle">Select a Song</p>
+            <p class="song-artist" id="songArtist">Click on any cube face</p>
         </div>
 
-        <p class="instructions">Click the cube or play button to hear our song 💕</p>
+        <p class="instructions">Each face plays a different special song 💕</p>
     </div>
 
-    <!-- Audio Element (Replace with your song) -->
-    <audio id="audioPlayer" loop>
-        <source src="your-song.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
+    <!-- Audio Elements for 6 Songs -->
+    <audio id="audioPlayer"></audio>
 
     <script>
         // Custom Cursor
@@ -404,29 +483,92 @@
             cursorDot.style.top = e.clientY - 4 + 'px';
         });
 
-        // Music Toggle
+        // Songs Data - Add your song files here
+        const songs = [
+            { title: "Perfect", artist: "Ed Sheeran", file: "song1.mp3" },
+            { title: "All of Me", artist: "John Legend", file: "song2.mp3" },
+            { title: "A Thousand Years", artist: "Christina Perri", file: "song3.mp3" },
+            { title: "Can't Help Falling in Love", artist: "Elvis Presley", file: "song4.mp3" },
+            { title: "Your Song", artist: "Elton John", file: "song5.mp3" },
+            { title: "Thinking Out Loud", artist: "Ed Sheeran", file: "song6.mp3" }
+        ];
+
+        let currentSongIndex = -1;
         let isPlaying = false;
         const audioPlayer = document.getElementById('audioPlayer');
         const playBtn = document.getElementById('playBtn');
         const playIcon = document.getElementById('playIcon');
         const soundWaves = document.querySelectorAll('.sound-waves');
+        const songTitle = document.getElementById('songTitle');
+        const songArtist = document.getElementById('songArtist');
 
-        function toggleMusic() {
-            isPlaying = !isPlaying;
+        // Play Song Function
+        function playSong(index) {
+            // Stop current song if playing
+            if (currentSongIndex === index && isPlaying) {
+                togglePlay();
+                return;
+            }
+
+            currentSongIndex = index;
+            const song = songs[index];
             
-            if (isPlaying) {
-                // Note: Audio will only play after user interaction due to browser policies
-                // audioPlayer.play().catch(e => console.log('Audio play failed:', e));
+            // Update UI
+            songTitle.textContent = song.title;
+            songArtist.textContent = song.artist;
+            
+            // Set audio source
+            audioPlayer.src = song.file;
+            
+            // Play audio
+            audioPlayer.play().then(() => {
+                isPlaying = true;
                 playIcon.className = 'fas fa-pause';
                 playBtn.classList.add('playing');
                 soundWaves.forEach(wave => wave.classList.add('playing'));
-            } else {
-                // audioPlayer.pause();
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+                // Still update UI even if audio fails (for demo)
+                isPlaying = true;
+                playIcon.className = 'fas fa-pause';
+                playBtn.classList.add('playing');
+                soundWaves.forEach(wave => wave.classList.add('playing'));
+            });
+        }
+
+        // Toggle Play/Pause
+        function togglePlay() {
+            if (currentSongIndex === -1) {
+                // If no song selected, play first one
+                playSong(0);
+                return;
+            }
+
+            if (isPlaying) {
+                audioPlayer.pause();
+                isPlaying = false;
                 playIcon.className = 'fas fa-play';
                 playBtn.classList.remove('playing');
                 soundWaves.forEach(wave => wave.classList.remove('playing'));
+            } else {
+                audioPlayer.play().then(() => {
+                    isPlaying = true;
+                    playIcon.className = 'fas fa-pause';
+                    playBtn.classList.add('playing');
+                    soundWaves.forEach(wave => wave.classList.add('playing'));
+                }).catch(e => {
+                    console.log('Audio play failed:', e);
+                });
             }
         }
+
+        // Handle audio ended
+        audioPlayer.addEventListener('ended', () => {
+            isPlaying = false;
+            playIcon.className = 'fas fa-play';
+            playBtn.classList.remove('playing');
+            soundWaves.forEach(wave => wave.classList.remove('playing'));
+        });
 
         // GSAP Animations
         gsap.from('.page-title', {
@@ -449,14 +591,14 @@
             scale: 0.8,
             duration: 1.2,
             delay: 0.5,
-            ease: 'back.out(1.7)'
+            ease: 'power3.out'
         });
 
-        gsap.from('.music-controls', {
+        gsap.from('.floor', {
             opacity: 0,
-            y: 30,
+            scale: 0.5,
             duration: 1,
-            delay: 1,
+            delay: 0.8,
             ease: 'power3.out'
         });
     </script>
